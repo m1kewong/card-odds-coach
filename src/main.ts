@@ -49,7 +49,13 @@ function list(items: string[], yPosition: number, height: number, id: number): L
   })
 }
 
-function card(rank: Rank | null): string { return `┌───┐\n│ ${rank ?? '?'} │\n└───┘` }
+// The G2 text renderer is proportional. Keep card outlines single-line and
+// short: literal spacing and box-drawing glyphs drift or wrap on hardware.
+function card(rank: Rank | null): string { return `[${rank ?? '?'}]` }
+
+function cardsLine(): string {
+  return `YOU: ${card(state.first)} ${card(state.second)}\nDEALER: ${card(state.dealer)}`
+}
 
 function total(): { value: number; soft: boolean; pair: boolean } {
   if (!state.first || !state.second) return { value: 0, soft: false, pair: false }
@@ -92,27 +98,36 @@ function advice(): Advice {
 
 function buildPage(): { textObject: TextContainerProperty[]; listObject: ListContainerProperty[] } {
   const textObject: TextContainerProperty[] = []
-  let menu: string[] = []; let listY = 84; let listHeight = 156
-  const footer = 'Scroll: select  •  Tap: confirm  •  Double-tap: exit'
+  let menu: string[] = []; let listY = 112; let listHeight = 36
   if (state.screen === 'intro') {
-    textObject.push(text(1, 'headline', 'CARD ODDS COACH  /  BLACKJACK', 10, 30), text(2, 'body', 'Practice basic strategy from the initial deal.\nLocal training aid — not a casino prediction.', 48, 48), text(3, 'footer', footer, 258, 20))
+    textObject.push(
+      text(1, 'headline', 'BLACKJACK COACH', 8, 28),
+      text(2, 'subhead', 'PRACTISE BASIC STRATEGY', 44, 22),
+      text(3, 'instructions', 'Ring: scroll one row. Tap: choose.', 78, 22),
+      text(4, 'footer', 'Training only. No outcome is guaranteed.', 254, 22),
+    )
     menu = ['Start Blackjack coach']
   } else if (state.screen === 'first-card' || state.screen === 'second-card' || state.screen === 'dealer-card') {
-    const step = state.screen === 'first-card' ? 'PLAYER CARD 1' : state.screen === 'second-card' ? 'PLAYER CARD 2' : 'DEALER UP-CARD'
-    const shown = state.screen === 'first-card' ? `${card(null)}    ${card(null)}                 ${card(null)}` : state.screen === 'second-card' ? `${card(state.first)}    ${card(null)}                 ${card(null)}` : `${card(state.first)}    ${card(state.second)}                 ${card(null)}`
-    textObject.push(text(1, 'headline', step, 10, 30), text(2, 'cards', `YOU                              DEALER\n${shown}`, 48, 84), text(3, 'footer', footer, 258, 20))
-    menu = ['Back', ...ranks.map(rank => `Select ${rank}`)]
-    listY = 142; listHeight = 106
+    const step = state.screen === 'first-card' ? 'CHOOSE YOUR FIRST CARD' : state.screen === 'second-card' ? 'CHOOSE YOUR SECOND CARD' : 'CHOOSE DEALER UP-CARD'
+    textObject.push(
+      text(1, 'headline', step, 8, 28),
+      text(2, 'hint', '10 = 10, J, Q, K', 42, 22),
+      text(3, 'cards', cardsLine(), 72, 48),
+      text(4, 'footer', 'Back is the first menu row.', 254, 22),
+    )
+    menu = ['Back', ...ranks]
+    listY = 128; listHeight = 116
   } else {
     const hand = total(); const result = advice()
     textObject.push(
-      text(1, 'headline', `BLACKJACK COACH  /  ${result.label.toUpperCase()}`, 10, 30),
-      text(2, 'cards', `YOU                              DEALER\n${card(state.first)}    ${card(state.second)}                 ${card(state.dealer)}`, 44, 84),
-      text(3, 'advice', `BEST PLAY: ${result.action}\nHard/soft total: ${hand.value}${hand.soft ? ' soft' : ''}\n${result.rationale}`, 132, 74),
-      text(4, 'footer', 'Training aid only — no outcome is guaranteed.', 258, 20),
+      text(1, 'headline', `BEST PLAY: ${result.action}`, 8, 28),
+      text(2, 'cards', cardsLine(), 46, 48),
+      text(3, 'hand', `${hand.soft ? 'SOFT' : 'HARD'} ${hand.value}  /  ${result.label.toUpperCase()}`, 104, 22),
+      text(4, 'training', 'Basic strategy training. Not a prediction.', 138, 22),
+      text(5, 'footer', 'Scroll, then tap. Double-tap exits.', 254, 22),
     )
     menu = ['New hand', 'Back: dealer card']
-    listY = 214; listHeight = 36
+    listY = 184; listHeight = 56
   }
   return { textObject, listObject: [list(menu, listY, listHeight, textObject.length + 1)] }
 }
