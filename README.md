@@ -4,6 +4,8 @@
 
 The gambling-ship setting and original flying-card line drawing take inspiration from the 1990 Hong Kong film *God of Gamblers II* (《賭俠》). In the stud-poker scene, Hussein's team uses surveillance and computer analysis to read Chan Knife's hole card. Here the probabilities come from the cards you enter and the Blackjack rules. [Film synopsis](https://tv.apple.com/hk/movie/%E8%B3%AD%E4%BF%A0/umc.cmc.7imslam0kzbbm3o6u7ey8eecn) · [Scene transcript](https://www.subtitlecat.com/subs/1175/God.Of.Gamblers.II.1991.CHINESE.ALL.Bluray.en.html#:~:text=65%20percent)
 
+![G2 card picker, live hand odds and Hong Kong Chinese phone controls](docs/blackjack-preview.png)
+
 ## Controls
 
 1. Enter your first card, your second card, then the dealer up-card. Each picker starts at **10**. Swipe up for 9 or down for A. Keep swiping in either direction. Tap to save. Enter 10 for any 10, J, Q or K. Suits serve as illustrations.
