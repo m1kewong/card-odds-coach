@@ -51,7 +51,6 @@ export interface TableView {
   subline: string
   tally: string
   basis: string
-  shortRule: string
   oddsLabel: string
   outcomes?: string[]
   awaitingOdds: boolean
@@ -72,14 +71,13 @@ export function tableView({ screen, odds }: Frame, language: Language): TableVie
   const tally = player.length ? player.map(face).join(' · ') : '—'
   const view: TableView = {
     picker: screen.type !== 'result', player, dealer: round?.dealer, playerLabel,
-    stage: t.deckTitle, field: '', eyebrow: '', headline: '', subline: '', tally, basis: t.s17, shortRule: language === 'en' ? '6 decks · S17' : '六副牌 · S17', oddsLabel: t.exact,
+    stage: t.deckTitle, field: '', eyebrow: '', headline: '', subline: '', tally, basis: t.s17, oddsLabel: t.exact,
     awaitingOdds: false, tenChance: round && !done ? pct(nextTenChance(shoe, round.dealer)) : undefined,
     primary: t.tapSave, secondary: t.undo,
   }
   if (round && (round.dealer === 1 || round.dealer === 10)) {
     const before = natural(round)
     view.basis = before ? t.beforePeek : t.afterPeek
-    view.shortRule = before ? t.beforePeek : language === 'en' ? 'After peek' : '假設莊無天生 21'
   }
   if (round && round.hands.length > 1) view.oddsLabel = odds?.estimated ? t.netEstimate : t.net
   else if (odds?.estimated) view.oddsLabel = t.estimate

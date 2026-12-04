@@ -23,7 +23,7 @@ The gambling-ship setting and original flying-card line drawing take inspiration
 - Playable hands assume a US dealer peek ruled out a natural. On an opening player natural the odds are shown before the peek. Cards at other seats and cards from previous rounds are outside the model.
 - Finished rounds, standing on the last active hand and unsplit plays that end in one draw use finite-shoe enumeration. Other continuations use 50,000 repeatable deals without replacement. The display labels these estimates. At a 50% outcome, the approximate 95% sampling margin is 0.44 percentage points.
 
-The glasses use a fixed event target and four graphic regions. A rank swipe changes one region. The phone packs the outline art and type into four gray levels and sends only changed regions. Ring gestures queue while the glasses acknowledge updates.
+The glasses use the single firmware font for every label, card value and percentage. The initial page includes all text. Each rank swipe updates just the rank text with `textContainerUpgrade`. A single 112 × 82, 383-byte line drawing loads after the native page is usable and stays in place. Ring input and odds updates continue while that image is pending. The phone uses its own CSS typography and illustrated deck. [Even Hub display and in-place updates](https://hub.evenrealities.com/docs/build/display) · [Official design guidelines](https://hub.evenrealities.com/docs/build/design-guidelines)
 
 ## Run and package
 

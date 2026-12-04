@@ -75,6 +75,7 @@ function dispose() {
   disposed = true
   bindings.abort()
   controller.stop()
+  glasses?.stop()
   unsubscribe?.()
   window.removeEventListener('flutterInAppWebViewPlatformReady', connect)
   window.removeEventListener('beforeunload', dispose)
