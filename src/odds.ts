@@ -7,17 +7,13 @@ const samples = 50_000
 
 /** The unseen shoe includes the dealer hole card. A US peek restricts that
  * card, so the player's next card is not uniformly drawn from the whole shoe. */
-export function nextCardOdds(shoe: readonly number[], dealerAfterPeek?: Rank) {
-  const left = shoe.reduce((a, b) => a + b, 0)
+export function nextTenChance(shoe: readonly number[], dealerAfterPeek?: Rank) {
+  const left = shoe.reduce((sum, n) => sum + n, 0)
+  const tens = shoe[10]
   const blocked = dealerAfterPeek === 1 ? 10 : dealerAfterPeek === 10 ? 1 : 0
-  function probability(rank: Rank) {
-    if (!blocked) return shoe[rank] / left
-    const holeMass = rank === blocked ? 0 : shoe[rank] / (left - shoe[blocked])
-    return (shoe[rank] - holeMass) / (left - 1)
-  }
-  // The fast input groups the four ten-point faces. Conditional on that input
-  // each of the four is equally likely within the remaining ten-point cards.
-  return { jack: probability(10) / 4, ace: probability(1) }
+  if (!blocked) return tens / left
+  const chanceHoleIsTen = blocked === 10 ? 0 : tens / (left - shoe[blocked])
+  return (tens - chanceHoleIsTen) / (left - 1)
 }
 
 function settle(value: number, dealer: number) {

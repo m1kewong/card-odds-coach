@@ -31,29 +31,30 @@ h1 { font: 600 clamp(28px, 5vw, 40px)/1.2 Georgia, 'Songti TC', serif; letter-sp
 #headline { font: 680 clamp(40px, 8vw, 60px)/1.04 Georgia, 'Songti TC', 'PingFang HK', serif; letter-spacing: -.045em; margin: 6px 0 5px; overflow-wrap: anywhere }
 #subline { font-size: 14px; font-weight: 570; white-space: pre-wrap; color: #e0e4cd }
 .art { position: absolute; right: 5%; width: 41%; top: 11px; bottom: 40px; display: flex; align-items: center; justify-content: center; isolation: isolate }
-.card, .mini { display: block; background-image: var(--deck); background-size: 700% 200%; background-position: var(--sx) var(--sy); aspect-ratio: 5/7 }
+.card { display: block; background-image: var(--deck); background-size: 700% 200%; background-position: var(--sx) var(--sy); aspect-ratio: 5/7 }
 .art .card { position: absolute; height: min(100%, 140px); width: auto; border-radius: 5%; transform: translateX(var(--offset)) rotate(var(--tilt)); filter: drop-shadow(1px 3px 2px #09211982) }
 .hand-line { display: flex; flex-wrap: wrap; gap: 5px 20px; position: relative; z-index: 2; color: #f1e8cc; font-size: 13px; font-weight: 580; border-top: 1px solid #dccf974a; padding-top: 9px }
 .panel { padding-top: 17px }
 .section-head { align-items: baseline; padding-bottom: 9px }
 .section-head h2 { font-size: 17px; letter-spacing: -.02em }
 #basis { font-size: 11px; color: var(--dim); text-align: right; max-width: 58% }
-.odds, .forecasts { display: grid; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #19352a }
-.odds { grid-template-columns: repeat(3, 1fr) }
+.odds { display: grid; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #19352a }
+.odds { grid-template-columns: repeat(2, 1fr) }
 .odds>div { padding: 10px 12px 12px }
-.odds>div+div, .forecasts>div+div { border-left: 1px solid var(--line) }
+.odds>div+div { border-left: 1px solid var(--line) }
 .odds span { display: block; font-size: 12px; font-weight: 580; color: var(--dim); margin-bottom: 2px }
-.odds b, .forecasts b { font-variant-numeric: tabular-nums }
+.odds b, .forecast b { font-variant-numeric: tabular-nums }
 .odds b { font: 550 clamp(22px, 5vw, 33px)/1.1 Georgia, 'Times New Roman', serif }
 .odds>div:first-child b { color: var(--gold) }
 #odds-note { margin-top: 5px; font-size: 12px; color: var(--dim) }
 #odds-note:empty { display: none }
-.forecasts { grid-template-columns: repeat(2, 1fr) }
-.forecasts>div { display: flex; align-items: center; gap: 8px; padding: 10px; font-size: 13px }
-.forecasts b { margin-left: auto; font-size: 18px; font-weight: 650 }
-.mini { width: 25px; flex: 0 0 25px; border-radius: 2px }
-.jack { --sx: 50%; --sy: 100% }
-.ace { --sx: 0%; --sy: 0% }
+.forecast { display: flex; align-items: center; justify-content: space-between; margin-top: 15px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 8px; background: #19352a }
+.forecast strong { font-size: 15px; font-weight: 620 }
+.forecast span { margin-left: 12px; font-size: 12px; letter-spacing: .06em; color: var(--dim) }
+.forecast b { font: 550 25px/1.05 Georgia, serif; color: var(--gold) }
+#push-details { margin-top: 7px; font-size: 12px; color: var(--dim) }
+#push-details summary { cursor: pointer; width: fit-content }
+#push-details span { font-weight: 650; display: inline-block; margin-top: 4px; color: var(--paper) }
 .action-bar { display: grid; grid-template-columns: 1fr 1.65fr 1fr 1fr; gap: 6px; margin: 20px 0 9px }
 .action-bar button { border: 1px solid #59705c; border-radius: 6px; padding: 9px 3px; min-height: 44px; background: #263e31; color: var(--paper); font-size: 13px; font-weight: 600 }
 .action-bar button span:first-child { margin-right: 5px }

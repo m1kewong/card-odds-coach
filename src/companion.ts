@@ -50,16 +50,19 @@ export function companionTable(onInput: (gesture: Gesture) => void, onLanguage: 
       lastArt = ranks.join(',')
     }
     const outcomes = el('outcomes')
-    if (!outcomes.childElementCount) t.outcomes.forEach(() => {
+    const visible = [0, 2]
+    if (!outcomes.childElementCount) visible.forEach(() => {
       const cell = document.createElement('div')
       cell.append(document.createElement('span'), document.createElement('b'))
       outcomes.append(cell)
     })
     Array.from(outcomes.children).forEach((cell, i) => {
-      cell.firstElementChild!.textContent = t.outcomes[i]
-      cell.lastElementChild!.textContent = view.outcomes?.[i] ?? '—'
+      cell.firstElementChild!.textContent = t.outcomes[visible[i]]
+      cell.lastElementChild!.textContent = view.outcomes?.[visible[i]] ?? '—'
     })
-    el('forecast').hidden = !view.next
-    if (view.next) { set('jack', view.next.jack); set('ace', view.next.ace) }
+    el('push-details').hidden = !view.outcomes
+    set('push', view.outcomes?.[1] ?? '')
+    el('forecast').hidden = !view.tenChance
+    set('ten-chance', view.tenChance ?? '')
   }
 }

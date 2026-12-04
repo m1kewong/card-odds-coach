@@ -15,7 +15,7 @@
           <button type="button" data-lang="zh-HK" lang="zh-HK">繁中</button><button type="button" data-lang="en" lang="en">EN</button>
         </div>
       </header>
-      <div class="table-title"><h1 data-i18n="title">陳刀仔 · 廿一點</h1><span id="connection" role="status"></span></div>
+      <div class="table-title"><h1 data-i18n="title">賭船廿一點</h1><span id="connection" role="status"></span></div>
       <section class="felt" aria-labelledby="eyebrow">
         <div class="hero-copy"><div id="eyebrow"></div><h2 id="headline"></h2><div id="subline"></div></div>
         <div id="art" class="art" aria-hidden="true"></div>
@@ -24,11 +24,11 @@
       <section class="panel" aria-labelledby="odds-label">
         <div class="section-head"><h2 id="odds-label"></h2><span id="basis"></span></div>
         <div id="outcomes" class="odds"></div><p id="odds-note"></p>
+        <details id="push-details" hidden><summary data-i18n="pushDetail">和局詳情</summary><span id="push"></span></details>
       </section>
-      <section id="forecast" class="panel" aria-labelledby="forecast-title">
-        <div class="section-head"><h2 id="forecast-title" data-i18n="phoneForecast">刀仔睇牌 · 下一張</h2></div>
-        <div class="forecasts"><div><i class="mini jack" aria-hidden="true"></i><span data-i18n="jack"></span><b id="jack"></b></div><div><i class="mini ace" aria-hidden="true"></i><span data-i18n="ace"></span><b id="ace"></b></div></div>
-      </section>
+      <div id="forecast" class="forecast" hidden>
+        <div><strong data-i18n="next">下張十點牌</strong><span>10 / J / Q / K</span></div><b id="ten-chance"></b>
+      </div>
       <section class="action-bar" aria-label="牌桌操作">
         <button type="button" data-input="up"><span aria-hidden="true">↑</span><span data-i18n="up">上掃</span></button>
         <button type="button" data-input="tap" class="confirm"><span aria-hidden="true">◆</span><span id="confirm"></span></button>

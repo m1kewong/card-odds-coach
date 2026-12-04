@@ -3,7 +3,7 @@ import test from 'node:test'
 import { afterDraw, natural, nextRank, opening, plays, ranks, remainingShoe, split, strategy, total } from '../src/blackjack.ts'
 import { tableView } from '../src/presentation.ts'
 import { move, newHand, prediction } from '../src/coach.ts'
-import { nextCardOdds, percentages, project } from '../src/odds.ts'
+import { nextTenChance, percentages, project } from '../src/odds.ts'
 
 function odds(round, choice) {
   const job = project(round, choice)
@@ -115,24 +115,22 @@ test('split and multi-hit estimates are deterministic, conditional on the select
   assert.ok(odds(opening(5,6,1),'HIT').estimated)
 })
 
-test('next J and A match an independent hole-card and next-card enumeration', () => {
+test('next ten-value draw matches an independent enumeration of the hole card and next card', () => {
   for (const dealer of [1, 6, 10]) {
     const shoe = remainingShoe(opening(2, 6, dealer))
     const unseen = ranks.flatMap(rank => Array(shoe[rank]).fill(rank))
     const blocked = dealer === 1 ? 10 : dealer === 10 ? 1 : 0
-    let all = 0, aces = 0, tens = 0
+    let all = 0, tens = 0
     for (let hole = 0; hole < unseen.length; hole++) {
       if (unseen[hole] === blocked) continue
       for (let draw = 0; draw < unseen.length; draw++) {
         if (draw === hole) continue
         all++
-        if (unseen[draw] === 1) aces++
         if (unseen[draw] === 10) tens++
       }
     }
-    const got = nextCardOdds(shoe, dealer)
-    assert.ok(Math.abs(got.ace - aces / all) < 1e-12)
-    assert.ok(Math.abs(got.jack - tens / (4 * all)) < 1e-12)
+    const got = nextTenChance(shoe, dealer)
+    assert.ok(Math.abs(got - tens / all) < 1e-12)
   }
 })
 
@@ -145,8 +143,13 @@ test('Hong Kong Chinese and English describe the same cards, action and probabil
   assert.deepEqual(zh.player, en.player)
   assert.deepEqual(zh.outcomes, ['20.3%', '6.0%', '73.7%'])
   assert.deepEqual(zh.outcomes, en.outcomes)
-  assert.deepEqual(zh.next, {jack:'7.6%', ace:'7.8%'})
-  assert.deepEqual(zh.next, en.next)
-  assert.equal(tableView({screen:newHand().screen}, 'zh-HK').next.jack, '7.7%')
-  assert.equal(tableView({screen:{type:'result',round:opening(1,10,6),selected:0}}, 'zh-HK').next, undefined)
+  assert.equal(zh.tenChance, '30.4%')
+  assert.equal(zh.tenChance, en.tenChance)
+  const hit = afterDraw(round,2,'HIT')
+  assert.equal(tableView({screen:{type:'result',round:hit,selected:0}}, 'en').tenChance, '30.5%')
+  assert.equal(tableView({screen:newHand().screen}, 'zh-HK').tenChance, undefined)
+  for (const done of [opening(1,10,10), afterDraw(round,5,'HIT'), afterDraw(round,10,'HIT')]) {
+    assert.equal(tableView({screen:{type:'result',round:done,selected:0}}, 'zh-HK').tenChance, undefined)
+  }
+  assert.equal(tableView({screen:{type:'result',round,selected:3}}, 'en').tenChance, undefined)
 })

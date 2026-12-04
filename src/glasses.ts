@@ -68,7 +68,7 @@ function drawTable(ctx: CanvasRenderingContext2D, view: TableView, language: Lan
     label(view.eyebrow, 18, 27, 20, 580, 202, 258)
     label(view.headline, 15, 88, 49, 720, 255, 265)
     label(view.subline, 18, 125, 23, 540, 218, 103)
-    label(view.shortRule, 136, 125, 17, 510, 205, 138)
+    if (view.tenChance) label(view.shortRule, 136, 125, 17, 510, 205, 138)
     const last = view.player.slice(-6)
     const step = Math.min(34, 115 / Math.max(1, last.length - 1))
     last.forEach((rank, i) => card(rank, 301 + i * step, 30, 94))
@@ -85,19 +85,21 @@ function drawTable(ctx: CanvasRenderingContext2D, view: TableView, language: Lan
     label(t.dealer, 320, 168, 18, 550, 200)
     label(view.dealer ? face(view.dealer) : '—', 320, 205, 30, 650)
   } else {
-    for (let i = 0; i < 3; i++) {
-      const x = 18 + i * 184
-      label(t.outcomes[i], x, 166, 19, 550, 200)
-      label(view.outcomes?.[i] ?? '—', x, 207, 36, 680, 255, 169)
+    for (const [x, index] of [[18, 0], [304, 2]]) {
+      label(t.outcomes[index], x, 166, 19, 550, 200)
+      label(view.outcomes?.[index] ?? '—', x, 210, 43, 680, 255, 240)
     }
   }
 
-  if (view.next) {
-    label(t.next, 18, 239, 19, 600, 228, 110)
-    label('J  ' + view.next.jack, 134, 239, 21, 650)
-    label('A  ' + view.next.ace, 258, 239, 21, 650)
-    if (view.outcomes || view.awaitingOdds) label(view.awaitingOdds ? t.calculation : view.oddsLabel, 397, 239, 17, 550, 200, 160)
-    else if (view.picker) label('10 / J / Q / K', 402, 239, 17, 550, 188, 155)
+  if (view.tenChance) {
+    label(t.next, 18, 239, 20, 600, 224, 184)
+    label('10/J/Q/K', 216, 239, 18, 550, 203, 100)
+    label(view.tenChance, 325, 239, 22, 690, 255, 94)
+    if (!view.picker || view.outcomes || view.awaitingOdds) {
+      label(view.awaitingOdds ? t.calculation : view.oddsLabel, 432, 239, 16, 540, 203, 120)
+    }
+  } else if (view.picker) {
+    label(t.ten, 18, 239, 19, 550, 210, 450)
   } else {
     label(view.basis, 18, 239, 18, 520, 205, 368)
     label(view.oddsLabel, 402, 239, 17, 550, 200, 155)

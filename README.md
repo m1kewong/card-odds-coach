@@ -1,8 +1,8 @@
 # Card Odds Coach for Even G2
 
-用 R1 戒指或眼鏡觸控板輸入兩張手牌同莊家明牌，即睇建議打法同贏、和、輸機率。牌桌用香港繁體中文，手機右上角可以切換 English。轉語言會保留當前手牌，重開亦會記住選擇。
+用 R1 戒指或眼鏡觸控板輸入兩張手牌同莊家明牌，即睇建議打法、贏率同輸率。仲可以叫牌時，一行顯示下一張係十點牌（10、J、Q、K）嘅總機率。和局機率放喺手機「和局詳情」。牌桌用香港繁體中文，手機右上角可以切換 English。轉語言會保留當前手牌，重開亦會記住選擇。
 
-The outline deck and the drawing of Chan Knife flicking a card were made for this app. The next-card readout draws on the Hong Kong film *God of Gamblers II* (《賭俠》). The app calculates its percentages from your hand. [Film listing](https://tv.apple.com/hk/movie/%E8%B3%AD%E4%BF%A0/umc.cmc.7imslam0kzbbm3o6u7ey8eecn)
+The gambling-ship setting and original flying-card line drawing take inspiration from the 1990 Hong Kong film *God of Gamblers II* (《賭俠》). In the stud-poker scene, Hussein's team uses surveillance and computer analysis to read Chan Knife's hole card. Here the probabilities come from the cards you enter and the Blackjack rules. [Film synopsis](https://tv.apple.com/hk/movie/%E8%B3%AD%E4%BF%A0/umc.cmc.7imslam0kzbbm3o6u7ey8eecn) · [Scene transcript](https://www.subtitlecat.com/subs/1175/God.Of.Gamblers.II.1991.CHINESE.ALL.Bluray.en.html#:~:text=65%20percent)
 
 ## Controls
 
@@ -15,8 +15,8 @@ The outline deck and the drawing of Chan Knife flicking a card were made for thi
 
 ## What the percentages mean
 
-- **Win / push / loss** describes the selected play. Future player choices follow [multi-deck S17 basic strategy](https://www.blackjackapprenticeship.com/wp-content/uploads/2024/09/S17-Basic-Strategy.pdf). The recommendation uses expected return. After a split, one dealer settles all wagers. A doubled hand counts twice. A zero net return counts as a push.
-- **Next card / 刀仔估下張** shows the individual probabilities of drawing a Jack or an Ace. The app deducts all entered cards from six fresh decks. With the fast ten-value input, the four ten-point faces are equally likely within the remaining ten-point pool. A known negative dealer peek changes the distribution of the player's next card. The two displayed ranks cover only part of the shoe.
+- **Win and loss** are the probabilities of the two outcomes for the selected play, including pushes in the denominator. A push accounts for the remainder. Expand **Push details** on the phone for its percentage. Future player choices follow [multi-deck S17 basic strategy](https://www.blackjackapprenticeship.com/wp-content/uploads/2024/09/S17-Basic-Strategy.pdf). The recommendation uses expected return. After a split, one dealer settles all wagers. A doubled hand counts twice. A zero net return counts as a push.
+- **Next ten-value card** combines 10, J, Q and K into one percentage. All four add ten points. This figure is shown while a player hand can still draw and is hidden once its round is complete. It excludes all entered cards and accounts for a known negative dealer peek. For 10, 6 against a dealer 10, the next-card figure is **30.4%**. After drawing a 2 it becomes **30.5%**.
 - The dealer stands on soft 17. The player can double on any first two cards, including after a split, and can play up to four hands. Each split ace gets one card. Surrender is unavailable.
 - Playable hands assume a US dealer peek ruled out a natural. On an opening player natural the odds are shown before the peek. Cards at other seats and cards from previous rounds are outside the model.
 - Finished rounds, standing on the last active hand and unsplit plays that end in one draw use finite-shoe enumeration. Other continuations use 50,000 repeatable deals without replacement. The display labels these estimates. At a 50% outcome, the approximate 95% sampling margin is 0.44 percentage points.
