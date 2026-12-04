@@ -18,6 +18,7 @@ export function companionTable(onInput: (gesture: Gesture) => void, onLanguage: 
     const t = copy(language)
     if (lastLanguage !== language) {
       document.documentElement.lang = language
+      document.title = t.title
       languages.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === language)))
       text.forEach(item => { item.textContent = String(t[item.dataset.i18n as keyof typeof t]) })
       document.querySelector('.action-bar')!.setAttribute('aria-label', t.controls)

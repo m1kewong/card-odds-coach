@@ -17,7 +17,7 @@ const zh = {
   beforePeek: '莊家未查牌', afterPeek: '假設莊家已查牌，冇天生 21 點', s17: '六副牌，莊家軟 17 停牌',
   pickToSee: '入齊三張牌，就會顯示贏面。', calculation: '計算中', resetHint: '點按重新輸入手牌',
   play: { HIT: '叫牌', STAND: '停牌', DOUBLE: '加倍', SPLIT: '分牌', 'NEW HAND': '新一局' },
-  title: '賭船廿一點', deckTitle: '賭船牌桌',
+  title: '21點助手',
   phoneReady: '眼鏡已連線', retry: '重新連線中，操作已保留', local: '手機牌桌',
   note: '每局由六副完整牌開始。花色只用作辨認牌圖。', controls: '牌桌操作', back: '返回', confirm: '確認',
 }
@@ -32,7 +32,7 @@ const en: typeof zh = {
   beforePeek: 'Before dealer peek', afterPeek: 'After dealer peek: no blackjack', s17: 'Six decks, dealer stands on soft 17',
   pickToSee: 'Enter your cards and the dealer up-card to see the odds.', calculation: 'Calculating', resetHint: 'Tap to clear this hand',
   play: { HIT: 'Hit', STAND: 'Stand', DOUBLE: 'Double', SPLIT: 'Split', 'NEW HAND': 'New hand' },
-  title: 'Blackjack', deckTitle: 'Card table',
+  title: 'Blackjack Assistant',
   phoneReady: 'Glasses connected', retry: 'Reconnecting · input queued', local: 'Phone table',
   note: 'Each round starts with six full decks. Suits identify the artwork only.', controls: 'Table controls', back: 'Undo', confirm: 'Confirm',
 }
@@ -71,7 +71,7 @@ export function tableView({ screen, odds }: Frame, language: Language): TableVie
   const tally = player.length ? player.map(face).join(' · ') : '—'
   const view: TableView = {
     picker: screen.type !== 'result', player, dealer: round?.dealer, playerLabel,
-    stage: t.deckTitle, field: '', eyebrow: '', headline: '', subline: '', tally, basis: t.s17, oddsLabel: t.exact,
+    stage: t.title, field: '', eyebrow: '', headline: '', subline: '', tally, basis: t.s17, oddsLabel: t.exact,
     awaitingOdds: false, tenChance: round && !done ? pct(nextTenChance(shoe, round.dealer)) : undefined,
     primary: t.tapSave, secondary: t.undo,
   }

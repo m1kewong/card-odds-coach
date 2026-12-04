@@ -1,4 +1,4 @@
-# Card Odds Coach for Even G2
+# 21點助手 · Blackjack Assistant for Even G2
 
 用 R1 戒指或眼鏡觸控板輸入兩張手牌同莊家明牌，即睇建議打法、贏率同輸率。仲可以叫牌時，一行顯示下一張係十點牌（10、J、Q、K）嘅總機率。和局機率放喺手機「和局詳情」。牌桌用香港繁體中文，手機右上角可以切換 English。轉語言會保留當前手牌，重開亦會記住選擇。
 
@@ -14,6 +14,8 @@ The gambling-ship setting and original flying-card line drawing take inspiration
 4. Double-tap to undo the last confirmation. A corrected card returns to its previous value. Double-tap on the first input to open the system exit dialog. The phone also has four touch controls.
 
 **10、6 對莊 10** 用七下。先點按，再上掃四下揀 6，點按確認，最後點按輸入莊家 10。叫牌後補 2，就會見到新手牌係 18 點。
+
+**軟 18** 有一隻 A 計 11，例如 A＋7。再抽 10，A 改計 1，仍然係 18。**硬 18** 冇 A 計 11，例如 10＋8 或 A＋7＋10。再抽 10 就會爆牌。
 
 ## What the percentages mean
 
