@@ -1,35 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-HK">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
-    <title>Even G2 Lab</title>
-    <style>
-      html, body {
-        margin: 0;
-        height: 100%;
-        /* ER brand dark-theme surface (#232323) + Neutral-200 text (#E5E5E5). */
-        background: #232323;
-        color: #E5E5E5;
-        font: 14px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        /* Kill WebView zoom + iOS auto-sizing + rubber-band scroll. */
-        touch-action: manipulation;
-        -webkit-text-size-adjust: 100%;
-        overscroll-behavior: none;
-      }
-      #app {
-        display: flex;
-        height: 100%;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        box-sizing: border-box;
-        text-align: center;
-      }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#122b22">
+    <link rel="icon" type="image/svg+xml" href="/src/assets/flying-card.svg">
+    <title>Card Odds Coach</title>
   </head>
   <body>
-    <div id="app">Companion app is running. Check the glasses display.</div>
+    <main class="table">
+      <header class="mast">
+        <div class="brand"><img src="/src/assets/flying-card.svg" alt=""><span>Card Odds Coach</span></div>
+        <div class="languages" role="group" aria-label="語言 / Language">
+          <button type="button" data-lang="zh-HK" lang="zh-HK">繁中</button><button type="button" data-lang="en" lang="en">EN</button>
+        </div>
+      </header>
+      <div class="table-title"><h1 data-i18n="title">陳刀仔 · 廿一點</h1><span id="connection" role="status"></span></div>
+      <section class="felt" aria-labelledby="eyebrow">
+        <div class="hero-copy"><div id="eyebrow"></div><h2 id="headline"></h2><div id="subline"></div></div>
+        <div id="art" class="art" aria-hidden="true"></div>
+        <div class="hand-line"><span id="player"></span><span id="dealer"></span></div>
+      </section>
+      <section class="panel" aria-labelledby="odds-label">
+        <div class="section-head"><h2 id="odds-label"></h2><span id="basis"></span></div>
+        <div id="outcomes" class="odds"></div><p id="odds-note"></p>
+      </section>
+      <section id="forecast" class="panel" aria-labelledby="forecast-title">
+        <div class="section-head"><h2 id="forecast-title" data-i18n="phoneForecast">刀仔睇牌 · 下一張</h2></div>
+        <div class="forecasts"><div><i class="mini jack" aria-hidden="true"></i><span data-i18n="jack"></span><b id="jack"></b></div><div><i class="mini ace" aria-hidden="true"></i><span data-i18n="ace"></span><b id="ace"></b></div></div>
+      </section>
+      <section class="action-bar" aria-label="牌桌操作">
+        <button type="button" data-input="up"><span aria-hidden="true">↑</span><span data-i18n="up">上掃</span></button>
+        <button type="button" data-input="tap" class="confirm"><span aria-hidden="true">◆</span><span id="confirm"></span></button>
+        <button type="button" data-input="down"><span aria-hidden="true">↓</span><span data-i18n="down">下掃</span></button>
+        <button type="button" data-input="back"><span aria-hidden="true">↶</span><span data-i18n="back">返回</span></button>
+      </section>
+      <footer><span id="guide"></span><p data-i18n="note"></p></footer>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

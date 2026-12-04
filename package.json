@@ -1,14 +1,15 @@
 {
   "name": "card-odds-coach-g2",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "preview": "vite preview",
     "pack": "evenhub pack app.json dist -o card-odds-coach.ehpk",
-    "simulate": "evenhub-simulator http://localhost:5173"
+    "simulate": "node node_modules/@evenrealities/evenhub-simulator/bin/index.js http://localhost:5173"
   },
   "dependencies": {
     "@evenrealities/even_hub_sdk": "^0.0.12"
